@@ -1,3 +1,7 @@
+---
+import GradientOverlay from "../components/GradientOverlay.astro";
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -5,18 +9,42 @@
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>Bigibai - ¡Algo grande se acerca!</title>
+		<meta name="description" content="Bigibai - ¡Algo grande se acerca!" />
+		<meta name="keywords" content="Bigibai, Algo grande se acerca, Bigibai 2025" />
+		<meta name="author" content="Bigibai" />
+		<meta name="robots" content="index, follow" />
+		<meta name="language" content="es" />
+		<meta name="distribution" content="global" />
+		<meta name="rating" content="general" />
+		<meta name="revisit-after" content="7 days" />
+		<meta name="identifier-urls" content="https://bigibai.com" />
+		<meta name="coverage" content="Worldwide" />
 	</head>
 	<body>
-		<slot />
+		<div id="background-mask" class="min-h-screen w-full">
+			<GradientOverlay />
+			<div class="relative z-2">
+				<slot />
+			</div>
+		</div>
 	</body>
 </html>
 
-<style>
+<style is:global>
+	@import "tailwindcss"
+	@plugin "@midudev/tailwind-animations";
 	html,
 	body {
+		background-color: #000;
 		margin: 0;
 		width: 100%;
 		height: 100%;
+	}
+
+	#background-mask {
+		background-image: url("/fondo.webp");
+		background-size: cover;
+		background-position: top;
 	}
 </style>
